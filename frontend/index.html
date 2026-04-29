@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>AI Behavior Firewall</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+  <h1>🔐 AI Behavior Firewall</h1>
+  <div class="status">🟢 Active</div>
+</header>
+
+<div class="container">
+
+  <!-- NAV -->
+  <div class="nav">
+    <button onclick="showView('analyze')">Analyze</button>
+    <button onclick="showView('history')">History</button>
+  </div>
+
+  <!-- ANALYZE -->
+  <div id="analyzeView" class="view active">
+
+    <!-- PIPELINE -->
+    <div class="pipeline">
+
+      <div class="node agentA">
+        <h3>Agent_A</h3>
+      </div>
+
+      <div class="data-stream" id="stream1"></div>
+
+      <div class="node firewall" id="firewallBox">
+        <div class="shield"></div>
+        <p id="fwStatus">Waiting...</p>
+      </div>
+
+      <div class="data-stream" id="stream2"></div>
+
+      <div class="node agentB" id="agentBBox">
+        <h3>Agent_B</h3>
+        <p>Response pending</p>
+      </div>
+
+    </div>
+
+    <!-- INPUT -->
+    <div class="card">
+      <h3>Enter Prompt</h3>
+      <textarea id="prompt"></textarea>
+      <button onclick="scanPrompt()">Send</button>
+    </div>
+
+    <!-- FLOW -->
+    <div id="flowArea"></div>
+
+    <!-- REPORT BUTTON -->
+    <div class="report-btn-container">
+      <button id="viewReportBtn" onclick="toggleReport()" style="display:none;">
+        🔍 View  Report
+      </button>
+    </div>
+
+    <!-- REPORT -->
+    <div id="reportPanel" class="report-panel"></div>
+
+  </div>
+
+  <!-- ================= HISTORY VIEW ================= -->
+<div id="historyView" class="view">
+
+  <!-- 🔐 HEADER -->
+  <div class="history-header">
+
+    <!-- Title -->
+    <div class="history-title">🔐 Firewall Logs</div>
+
+    <!-- Stats -->
+    <div id="stats" class="history-stats">
+      <span class="stat total">Total: 0</span>
+      <span class="stat blocked">Blocked: 0</span>
+      <span class="stat allowed">Allowed: 0</span>
+      <span class="stat threat">Threat: LOW</span>
+    </div>
+
+  </div>
+
+  <!-- 🔎 FILTER + ACTION BAR -->
+  <div class="history-controls">
+
+    <!-- Filters -->
+    <div class="filters">
+    <button onclick="filterHistory('ALL')">All</button>
+    <button onclick="filterHistory('BLOCK')">Block</button>
+    <button onclick="filterHistory('ALLOW')">Allow</button>
+    <button onclick="filterHistory('CRITICAL')">Critical</button>
+</div>
+
+    <!-- Clear History -->
+    
+
+  </div>
+
+  <!-- 📦 LOGS GRID -->
+  <div id="historyList" class="logs-grid">
+  <!-- JS will inject log cards here -->
+</div>
+
+<!-- 🧹 CLEAR HISTORY (BOTTOM) -->
+<div class="history-footer">
+  <button class="clear-btn" onclick="clearHistory()">
+    🧹 Clear History
+  </button>
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
