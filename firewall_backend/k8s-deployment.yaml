@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-firewall-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ai-firewall-backend
+  template:
+    metadata:
+      labels:
+        app: ai-firewall-backend
+    spec:
+      containers:
+        - name: ai-firewall-backend
+          image: dhruthigp/ai-firewall-backend:latest
+          ports:
+            - containerPort: 8000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ai-firewall-svc
+spec:
+  selector:
+    app: ai-firewall-backend
+  ports:
+    - port: 8000
+      targetPort: 8000
+  type: NodePort
